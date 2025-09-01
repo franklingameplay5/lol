@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Feliz Cumpleaños 🎂</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #000;
+      font-family: 'Courier New', monospace;
+      overflow: hidden;
+      color: #fff;
+      flex-direction: column;
+    }
+    h1 {
+      font-size: 3.5em;
+      color: #fff;
+      text-shadow: 0 0 10px #fff, 0 0 20px #ff0000, 0 0 30px #ff0000;
+      text-align: center;
+      font-family: 'Impact', sans-serif;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { text-shadow: 0 0 5px #fff, 0 0 10px #ff0000; }
+      50% { text-shadow: 0 0 20px #fff, 0 0 40px #ff0000; }
+      100% { text-shadow: 0 0 5px #fff, 0 0 10px #ff0000; }
+    }
+    .confetti {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      opacity: 0.9;
+      animation: fall 6s linear infinite;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-100px) rotate(0); }
+      100% { transform: translateY(100vh) rotate(360deg); }
+    }
+    .decor {
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      animation: float 6s ease-in-out infinite alternate;
+    }
+    @keyframes float {
+      from { transform: translateY(0); }
+      to { transform: translateY(-30px); }
+    }
+    #mensaje-secreto {
+      font-size: 2em;
+      margin-top: 40px;
+      color: #fff;
+      text-shadow: 0 0 10px #ff0000, 0 0 20px #fff;
+      opacity: 0;
+      transition: opacity 2s ease-in-out;
+      animation: blink 2s infinite;
+    }
+    @keyframes blink {
+      0%, 50%, 100% { opacity: 1; }
+      25%, 75% { opacity: 0.6; }
+    }
+  </style>
+</head>
+<body>
+  <h1>🤘🎸 ¡Feliz cumpleaños, Tania! 🎂🐱</h1>
+  <div id="mensaje-secreto">✨ Eres la estrella de este concierto llamado vida ✨</div>
+
+  <!-- Música de fondo -->
+  <audio id="bg-music" loop>
+    <source src="goldenbrown-slowed.mp3.mp3" type="audio/mpeg">
+  </audio>
+  
+  <script>
+    // reproducir música al primer clic
+    document.body.addEventListener("click", () => {
+      document.getElementById("bg-music").play();
+    }, { once: true });
+
+    // confeti metalero
+    for (let i = 0; i < 70; i++) {
+      let confetti = document.createElement("div");
+      confetti.classList.add("confetti");
+      document.body.appendChild(confetti);
+      confetti.style.left = Math.random() * window.innerWidth + "px";
+      confetti.style.backgroundColor = ["#fff", "#ff0000"][Math.floor(Math.random()*2)];
+      confetti.style.animationDuration = (4 + Math.random() * 3) + "s";
+      confetti.style.animationDelay = Math.random() * 5 + "s";
+    }
+
+    // imágenes decorativas
+    const images = [
+      "https://i.ibb.co/6wN1tLh/cat-rock.png",
+      "https://i.ibb.co/hY5PYhC/cat-cute.png",
+      "https://i.ibb.co/m59Nh9y/snoopy.png"
+    ];
+    for (let i = 0; i < images.length; i++) {
+      let img = document.createElement("img");
+      img.src = images[i];
+      img.classList.add("decor");
+      img.style.left = (20 + i * 30) + "%";
+      img.style.top = (50 + (i * 15)) + "px";
+      document.body.appendChild(img);
+    }
+
+    // Mostrar mensaje secreto después de 6 segundos
+    setTimeout(() => {
+      document.getElementById("mensaje-secreto").style.opacity = "1";
+    }, 6000);
+  </script>
+</body>
+</html>
